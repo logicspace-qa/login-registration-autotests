@@ -23,4 +23,20 @@ public class LoginTests {
         closeWebDriver();
     }
 
+    @Test
+    void nissingPasswordTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+        $("[data-testid=\"login-input\"]").setValue("user1").pressEnter();
+        $("[data-testid=\"error-message\"]").shouldBe(text("Password is required (minimum 6 characters)"));
+        closeWebDriver();
+    }
+    @Test
+    void missingLoginTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+        $("[data-testid=\"login-input\"]").setValue("user1");
+        $("[data-testid=\"password-input\"]").setValue("").pressEnter();
+        $("[data-testid=\"error-message\"]").shouldBe(text("Password is required (minimum 6 characters)"));
+        closeWebDriver();
+    }
+
 }
