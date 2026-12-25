@@ -38,5 +38,21 @@ public class LoginTests {
         $("[data-testid=\"error-message\"]").shouldBe(text("Password is required (minimum 6 characters)"));
         closeWebDriver();
     }
+    @Test
+    void nonExistingUserTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+        $("[data-testid=\"login-input\"]").setValue("uslkfdvmer1");
+        $("[data-testid=\"password-input\"]").setValue("password1").pressEnter();
+        $("[data-testid=\"error-message\"]").shouldBe(text("Wrong login or password"));
+        closeWebDriver();
+    }
 
+    @Test
+    void emptyFieldsTest() {
+        open("https://autotests.ai/stack/backend-java-spring/frontend-typescript-react/login");
+        $("[data-testid=\"login-input\"]").setValue("");
+        $("[data-testid=\"password-input\"]").setValue("").pressEnter();
+        $("[data-testid=\"error-message\"]").shouldBe(text("Login and password are required (minimum 3 and 6 characters)"));
+        closeWebDriver();
+    }
 }
